@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      margin: 0;
+    }
+    .calculator {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      width: 300px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input, select, button {
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 90%;
+      outline: none;
+      transition: 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #5563DE;
+      box-shadow: 0 0 5px #5563DE55;
+    }
+    button {
+      background: #5563DE;
+      color: white;
+      cursor: pointer;
+      border: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #3b49b0;
+    }
+    #result {
+      background: #f0f0f0;
+      color: #333;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>🧮 Simple Calculator</h2>
+
+    <input type="number" id="operand1" placeholder="Enter first number" step="any" />
+    
+    <select id="operator">
+      <option value="+">+</option>
+      <option value="-">−</option>
+      <option value="*">×</option>
+      <option value="/">÷</option>
+    </select>
+    
+    <input type="number" id="operand2" placeholder="Enter second number" step="any" />
+    
+    <button onclick="calculate()">Calculate</button>
+    
+    <input type="text" id="result" placeholder="Result" readonly />
+  </div>
+
+  <script>
+    function calculate() {
+      const operand1 = parseFloat(document.getElementById("operand1").value);
+      const operand2 = parseFloat(document.getElementById("operand2").value);
+      const operator = document.getElementById("operator").value;
+      let ans;
+
+      if (isNaN(operand1) || isNaN(operand2)) {
+        document.getElementById("result").value = "Enter valid numbers";
+        return;
+      }
+
+      switch (operator) {
+        case "+": ans = operand1 + operand2; break;
+        case "-": ans = operand1 - operand2; break;
+        case "*": ans = operand1 * operand2; break;
+        case "/":
+          ans = operand2 !== 0 ? operand1 / operand2 : "Cannot divide by zero";
+          break;
+        default:
+          ans = "Invalid operator";
+      }
+
+      document.getElementById("result").value = ans;
+    }
+  </script>
+</body>
+</html>
